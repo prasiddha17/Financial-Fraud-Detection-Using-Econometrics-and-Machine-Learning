@@ -1,5 +1,7 @@
 # Card payment fraud detection | Espresso Bank
 
+Espresso Bank is a fictional bank. This individual project uses synthetic card payments adapted from [IBM TabFormer](https://github.com/IBM/TabFormer).
+
 When should a bank ask a customer to verify a payment? Espresso Bank’s existing rule uses a single cut-off of $150. This project compares that rule with two models that weigh the expected cost of fraud against the cost of interrupting a customer.
 
 **Recommendation:** Replace the $150 rule with logistic regression and pilot Random Forest before committing to its annual fee. On 3,402 unseen payments, logistic regression flagged **290 more fraudulent payments** and interrupted **150 fewer genuine payments** than the existing rule.
@@ -68,6 +70,21 @@ The test covers one quarter. Resampling customers captures uncertainty within th
 
 ## Project background and reproducibility
 
-This case study comes from group coursework in Applied Econometrics for Finance at Queen Mary University of London. My contribution included planning the analysis, selecting the models and evaluating the financial trade-offs. I used ChatGPT to help develop Python code, interpret results and revise the report.
+This case study comes from individual coursework in Applied Econometrics for Finance at Queen Mary University of London. My contribution included planning the analysis, selecting the models and evaluating the financial trade-offs. I used ChatGPT to help develop Python code, interpret results and revise the report.
 
-This repository summarises the analysis. The original coursework files and transaction records are omitted. The worked example can be checked from the assumptions above. Reproducing the fitted models requires the original payment data, merchant category lookup and analysis code.
+### Run the cost analysis
+
+Open [fraud_policy_analysis.ipynb](fraud_policy_analysis.ipynb) in Jupyter or Colab. Run all cells with Python 3 and Matplotlib. Change the annual volume and fee to explore when the forest pays for itself. The notebook uses aggregate results from the submitted analysis. It does not require customer records or retrain the models.
+
+### Reproduction check
+
+The tables above use the submitted run. A separate run of the full pipeline with Python 3.12 and scikit-learn 1.8.0 reproduced the regression savings to the cent. Forest results differed slightly.
+
+| Forest result | Submitted | Rerun |
+|---|---:|---:|
+| Test ROC-AUC | 0.935671 | 0.935316 |
+| Fraud flagged | 367 | 368 |
+| Genuine payments challenged | 216 | 217 |
+| Annual savings over regression after fees (USD) | 35,535 | 34,848 |
+
+The cause of the difference is unresolved. Both 95% intervals include zero, so the recommendation to pilot the forest remains unchanged. The course data and full assessment solution are omitted.
